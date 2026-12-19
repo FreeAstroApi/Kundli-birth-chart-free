@@ -283,9 +283,6 @@ export default function GocharCalculator() {
       >
         <div className="border-b border-[#f0dfae] p-4">
           <h2 className="text-lg font-semibold text-[#681414]">Calculate Gochar</h2>
-          <p className="mt-2 text-sm leading-6 text-stone-600">
-            Use verified birth coordinates to build a chronological Vedic transit timeline.
-          </p>
         </div>
 
         <div className="space-y-6 p-4">
@@ -582,10 +579,6 @@ export default function GocharCalculator() {
               <h2 id={resultHeadingId} className="text-xl font-semibold text-[#681414]">
                 Your Gochar timeline will appear here
               </h2>
-              <p className="mt-3 text-sm leading-6 text-stone-600">
-                Enter a verified birth place, choose a date range, and select the planets you
-                want to follow.
-              </p>
             </div>
           </div>
         )}

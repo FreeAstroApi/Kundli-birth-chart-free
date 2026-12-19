@@ -39,6 +39,7 @@ export const REQUESTED_ROUTES = [
   "/north-indian-birth-chart-calculator",
   "/south-indian-birth-chart-calculator",
   "/east-indian-birth-chart-calculator",
+  "/kp-horary-calculator",
   "/learn/why-kundli-calculators-differ",
 ] as const;
 
@@ -67,6 +68,7 @@ export const ROUTE_LOCALES: Record<SeoRoute, SiteLocale> = {
   "/north-indian-birth-chart-calculator": "en-US",
   "/south-indian-birth-chart-calculator": "en-US",
   "/east-indian-birth-chart-calculator": "en-US",
+  "/kp-horary-calculator": "en-IN",
   "/learn/why-kundli-calculators-differ": "en-US",
 };
 
@@ -174,6 +176,11 @@ export const FOOTER_NAVIGATION = [
         href: "/daily-muhurat-timings",
         label: "Daily timings",
         labelHi: "आज के मुहूर्त",
+      },
+      {
+        href: "/kp-horary-calculator",
+        label: "KP horary",
+        labelHi: "केपी प्रश्न कुंडली",
       },
     ],
   },

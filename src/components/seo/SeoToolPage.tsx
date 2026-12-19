@@ -47,6 +47,7 @@ const FOCUSED_GUIDE_BY_ROUTE: Partial<Record<SeoRoute, string>> = {
   "/vedic-birth-chart-calculator": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
   "/kundli": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
   "/hi/janam-kundli": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
+  "/kp-horary-calculator": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
   "/navamsa-d9-calculator": "/learn/how-to-read-navamsa-d9",
   "/vimshottari-dasha-calculator": "/learn/current-mahadasha-antardasha",
   "/kundli-matching": "/learn/kundli-matching-score-18-of-36",
@@ -71,6 +72,16 @@ export default function SeoToolPage({
   const focusedGuide =
     FOCUSED_GUIDE_BY_ROUTE[config.route] ??
     "/learn/why-kundli-calculators-differ";
+
+  if (hasCalculator) {
+    return (
+      <CompactToolPage
+        config={config}
+        calculator={calculator}
+        focusedGuide={focusedGuide}
+      />
+    );
+  }
 
   return (
     <div lang={config.locale} className="min-h-screen bg-[#fffaf0] text-[#1c1712]">
@@ -300,4 +311,88 @@ export default function SeoToolPage({
       <SiteFooter locale={config.locale} />
     </div>
   );
+}
+
+// Tool pages lead with the calculator: one line of context above it, related
+// links and a one-line disclaimer below. The long-form copy in the page config
+// still feeds the metadata, but is not rendered.
+function CompactToolPage({
+  config,
+  calculator,
+  focusedGuide,
+}: {
+  config: SeoPageConfig;
+  calculator: ReactNode;
+  focusedGuide: string;
+}) {
+  const labels = SECTION_LABELS[config.locale];
+
+  return (
+    <div lang={config.locale} className="min-h-screen bg-[#fffaf0] text-[#1c1712]">
+      <JsonLd id="primary-page-jsonld" data={buildPrimaryPageJsonLd(config)} />
+      <JsonLd id="breadcrumb-jsonld" data={buildBreadcrumbJsonLd(config)} />
+
+      <SiteHeader
+        locale={config.locale}
+        languageAlternates={config.languageAlternates}
+      />
+
+      <main id="main-content">
+        <section id="calculator" className="scroll-mt-6 border-b border-amber-200 bg-[#f8edcf]">
+          <div className="mx-auto w-full max-w-7xl px-5 py-8 lg:px-8 lg:py-10">
+            <Breadcrumbs items={config.breadcrumbs} locale={config.locale} />
+            <div className="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+              <div className="max-w-3xl">
+                <h1 className="font-serif text-3xl font-bold leading-tight tracking-tight text-[#4e1010] sm:text-4xl">
+                  {config.h1}
+                </h1>
+                <p className="mt-2 text-sm leading-6 text-stone-700">
+                  {firstSentence(config.intro)}
+                </p>
+              </div>
+              <Link
+                href={focusedGuide}
+                className="text-sm font-bold text-[#681414] underline decoration-amber-400 decoration-2 underline-offset-4 hover:text-[#8d1f1f]"
+              >
+                {labels.readGuide}
+                {config.locale === "hi-IN" ? " (English)" : ""}
+              </Link>
+            </div>
+
+            <div className="mt-6 overflow-hidden border-y border-[#d8bd72] bg-[#fffdf7]">
+              {calculator}
+            </div>
+          </div>
+        </section>
+
+        <section className="bg-white">
+          <div className="mx-auto w-full max-w-7xl px-5 py-6 lg:px-8">
+            <h2 className="text-sm font-bold text-[#681414]">{labels.relatedHeading}</h2>
+            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+              {config.related.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#681414] underline decoration-amber-400 underline-offset-4 hover:text-[#8d1f1f]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-xs leading-5 text-stone-500">
+              {firstSentence(config.disclaimer)}
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter locale={config.locale} />
+    </div>
+  );
+}
+
+function firstSentence(text: string) {
+  const match = /^.*?[.!?।](?=\s|$)/.exec(text.trim());
+  return match ? match[0] : text.trim();
 }

@@ -353,4 +353,53 @@ export const EXPANSION_PAGE_CONTENT = {
     disclaimer:
       "D10 is a traditional astrological framework, not a scientific career assessment. Do not use it as the sole basis for employment, education or financial decisions.",
   },
+  "/kp-horary-calculator": {
+    route: "/kp-horary-calculator",
+    kind: "tool",
+    locale: "en-IN",
+    metaTitle: "KP Horary Calculator – Prashna Chart from Number 1–249",
+    metaDescription:
+      "Cast a free KP horary (Prashna) chart from a number between 1 and 249 and the moment of your question, with cuspal sub lords, significators and ruling planets.",
+    eyebrow: "Krishnamurti Paddhati Prashna",
+    h1: "KP Horary Calculator (Number 1–249)",
+    intro:
+      "In KP horary, the person asking chooses a number from 1 to 249. Each number fixes the Ascendant at one sub of the zodiac, while the planets are taken from the exact moment and place of the question. This calculator builds that chart and shows the cuspal sub lords, house significators and ruling planets used to judge the answer.",
+    calculatorHeading: "Cast your KP horary chart",
+    calculatorIntro:
+      "Concentrate on one clear question, pick a number without deliberating, and enter the time and city where you asked it.",
+    trustItems: ["Ascendant fixed by the 249 table", "Planets at the question moment", "KP ayanamsha with Placidus cusps"],
+    methodologyHeading: "How a KP horary chart is built",
+    methodology: [
+      "The zodiac is divided into 27 nakshatras, and each nakshatra into nine unequal subs in Vimshottari proportions. That gives 243 subs; six of them cross a sign boundary and are split in two, which produces the 249 horary numbers. Number 1 is Aries 0°00′00″, and number 249 is Pisces 27°53′20″.",
+      "The chosen number places the Ascendant at the start of its sub. The remaining cusps are Placidus cusps calculated for the latitude of the question with the Krishnamurti ayanamsha, and the planets, significators, ruling planets and running dasha are calculated for the actual question moment.",
+      "KP judges a question through the sub lord of the relevant cusp: the houses that sub lord signifies show whether the matter is promised. The question guide on this page applies that rule to common topics, but a practitioner also weighs the star lord, the dasha and the ruling planets before giving an answer.",
+    ],
+    features: [
+      { title: "249-number Ascendant", description: "See the sign, nakshatra, star lord and sub lord for your number before casting the chart." },
+      { title: "Cuspal sub lords", description: "Read the sign, star and sub lord of all twelve Placidus cusps in one table." },
+      { title: "Four-level significators", description: "Check which planets signify each house and which houses each planet signifies." },
+      { title: "Ruling planets", description: "Compare the Ascendant, Moon and day lords at the moment of the question, with the Vedic day starting at sunrise." },
+    ],
+    steps: [
+      { title: "Frame one question", description: "Ask a single, specific question. KP horary is not used to ask the same question repeatedly." },
+      { title: "Choose a number", description: "Pick the first number between 1 and 249 that comes to mind, or use the random button." },
+      { title: "Record time and place", description: "Use the local time and city where the question was asked, not your birth details." },
+      { title: "Read the relevant cusp", description: "Use the question guide to find the cusp sub lord for your topic and the houses it signifies." },
+    ],
+    faqs: [
+      { question: "Why does KP horary use numbers from 1 to 249?", answer: "The 249 numbers are the 243 KP subs of the zodiac, with the six subs that cross a sign boundary counted twice. Each number therefore points to one exact Ascendant degree." },
+      { question: "Do I need my birth details for a KP horary chart?", answer: "No. The chart is cast for the number, the moment the question is asked and the place of the querent. Birth data is not used." },
+      { question: "Why is the Ascendant at the start of the sub?", answer: "Placing the Ascendant at the first degree of the sub is the common practice. Some software places it at the middle of the sub instead, which is available in the settings; the sub lord stays the same either way." },
+      { question: "Which cusp answers my question?", answer: "The cusp of the house that governs the matter: the 7th for marriage, the 10th for a job, the 2nd for money, the 4th for property, the 5th for childbirth, the 12th for settling abroad and the 1st for recovery from illness." },
+      { question: "Why can't the chart be calculated near the poles?", answer: "Placidus cusps cannot be calculated above about 66° latitude, because some degrees of the zodiac never rise there. KP horary relies on Placidus, so these locations return an error." },
+    ],
+    related: [
+      { href: "/vedic-birth-chart-calculator", label: "Vedic birth chart", description: "Calculate a natal chart with Lahiri, Raman or KP ayanamsha." },
+      { href: "/vimshottari-dasha-calculator", label: "Vimshottari Dasha", description: "Follow the planetary periods used for timing an event." },
+      { href: "/panchang-today", label: "Today's Panchang", description: "Check the sunrise, weekday lord and lunar day for your city." },
+    ],
+    breadcrumbs: [{ label: "Home", href: "/" }, { label: "KP horary calculator" }],
+    disclaimer:
+      "KP horary is a traditional astrological method, not a scientific prediction. Do not use it as the basis for medical, legal, financial or safety decisions.",
+  },
 } satisfies Partial<Record<SeoRoute, SeoPageConfig>>;
