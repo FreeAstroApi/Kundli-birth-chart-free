@@ -347,14 +347,12 @@ const englishText = {
   englishReport: "English report language",
   hindiReport: "Hindi interface language",
   emptyBirthTitle: "Enter birth details to cast the Kundli.",
-  emptyBirthBody: "Results include the birth chart, planet table, Vimshottari Dasha, yogas, strengths, divisional charts, and Panchang.",
   person1: "Person 1",
   person2: "Person 2",
   calculateMatch: "Calculate Match",
   selectMatchingCities: "Select a verified city from search for both birth profiles.",
   unableMatch: "Unable to calculate match",
   matchEmptyTitle: "Enter two birth profiles to calculate matching.",
-  matchEmptyBody: "Results include Ashtakoota score, Nadi, Bhakoot, Mangal compatibility, and a print-ready summary.",
   compatibilityReport: "Compatibility report",
   matchInterpretation: "Review individual koota scores and dosha notes before final judgment.",
   of: "of",
@@ -479,14 +477,12 @@ const hindiText: Record<keyof typeof englishText, string> = {
   englishReport: "अंग्रेज़ी रिपोर्ट भाषा",
   hindiReport: "हिंदी इंटरफ़ेस भाषा",
   emptyBirthTitle: "कुंडली बनाने के लिए जन्म विवरण भरें।",
-  emptyBirthBody: "परिणाम में जन्म कुंडली, ग्रह तालिका, विंशोत्तरी दशा, योग, ग्रह बल, वर्ग कुंडलियाँ और पंचांग शामिल हैं।",
   person1: "व्यक्ति 1",
   person2: "व्यक्ति 2",
   calculateMatch: "कुंडली मिलान करें",
   selectMatchingCities: "दोनों जन्म विवरणों के लिए खोज सूची से सही शहर चुनें।",
   unableMatch: "कुंडली मिलान नहीं हो सका",
   matchEmptyTitle: "मिलान के लिए दोनों व्यक्तियों का जन्म विवरण भरें।",
-  matchEmptyBody: "परिणाम में अष्टकूट गुण, नाड़ी, भकूट, मंगल अनुकूलता और प्रिंट करने योग्य सारांश शामिल हैं।",
   compatibilityReport: "अनुकूलता रिपोर्ट",
   matchInterpretation: "अंतिम निर्णय से पहले प्रत्येक कूट के अंक और दोष संबंधी टिप्पणियाँ देखें।",
   of: "में से",
@@ -1582,9 +1578,6 @@ function EmptyState({
     <div className="grid min-h-80 place-items-center border-y border-[#e1c878] bg-white p-8 text-center">
       <div className="max-w-lg">
         <h2 className="text-2xl font-semibold text-[#681414]">{title}</h2>
-        <p className="mt-3 text-sm leading-6 text-stone-600">
-          {t(locale, "emptyBirthBody")}
-        </p>
       </div>
     </div>
   );
@@ -2607,11 +2600,13 @@ function VisualChartPanel({
         </span>
       </div>
       <div className="overflow-x-auto bg-white p-3">
-        <iframe
-          title={`${divisions} ${chartDescription(settings.style, locale)} ${ui(locale, "Kundli visual chart", "दृश्य कुंडली")}`}
-          srcDoc={svg}
-          sandbox=""
-          className="mx-auto aspect-[2/1] w-full min-w-[768px] max-w-[980px] border-0"
+        {/* As an image the SVG scales to its viewBox and cannot run scripts.
+            Its only font is embedded as a data URL, so nothing is blocked. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          alt={`${divisions} ${chartDescription(settings.style, locale)} ${ui(locale, "Kundli visual chart", "दृश्य कुंडली")}`}
+          src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`}
+          className="mx-auto block h-auto w-full min-w-[600px] max-w-[980px] sm:min-w-0"
         />
       </div>
     </section>
@@ -3267,9 +3262,6 @@ function MatchingDashboard({ result, locale }: { result: MatchResult | null; loc
       <div className="grid min-h-80 place-items-center border-y border-[#e1c878] bg-white p-8 text-center">
         <div className="max-w-lg">
           <h2 className="text-2xl font-semibold text-[#681414]">{t(locale, "matchEmptyTitle")}</h2>
-          <p className="mt-3 text-sm leading-6 text-stone-600">
-            {t(locale, "matchEmptyBody")}
-          </p>
         </div>
       </div>
     );

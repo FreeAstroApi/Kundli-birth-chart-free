@@ -305,10 +305,6 @@ export default function KpHoraryCalculator() {
       <form className="self-start rounded border border-[#e1c878] bg-white" onSubmit={submitHorary}>
         <div className="border-b border-[#f0dfae] p-4">
           <h2 className="text-lg font-semibold text-[#681414]">Cast a KP horary chart</h2>
-          <p className="mt-2 text-sm leading-6 text-stone-600">
-            Think of your question, choose a number from 1 to 249, and record when and where
-            you asked it.
-          </p>
         </div>
 
         <div className="space-y-6 p-4">
@@ -347,7 +343,7 @@ export default function KpHoraryCalculator() {
             <p id={numberHelpId} className="mt-2 text-xs leading-5 text-stone-600" aria-live="polite">
               {division
                 ? `Ascendant: ${division.sign} ${formatArcsecInSign(division.startArcsec)} · ${division.nakshatra} · star ${division.starLord}, sub ${division.subLord}`
-                : "Each number fixes the Ascendant at one KP sub of the zodiac."}
+                : "Each number fixes the Ascendant."}
             </p>
           </fieldset>
 
@@ -521,7 +517,7 @@ export default function KpHoraryCalculator() {
               </select>
             </label>
             <p className="mt-2 text-xs leading-5 text-stone-600">
-              KP ayanamsha and Placidus houses, as KP horary requires.
+              KP ayanamsha, Placidus houses.
             </p>
           </fieldset>
         </div>
@@ -551,9 +547,6 @@ export default function KpHoraryCalculator() {
               <h2 id={resultHeadingId} className="mt-4 text-xl font-semibold text-[#681414]">
                 Casting the horary chart
               </h2>
-              <p role="status" className="mt-2 text-sm leading-6 text-stone-600">
-                Placing the Ascendant from your number and the planets at the moment of the question.
-              </p>
             </div>
           </div>
         ) : result ? (
@@ -564,11 +557,6 @@ export default function KpHoraryCalculator() {
               <h2 id={resultHeadingId} className="text-xl font-semibold text-[#681414]">
                 Your KP horary chart will appear here
               </h2>
-              <p className="mt-3 text-sm leading-6 text-stone-600">
-                Enter a number from 1 to 249 and the place where the question was asked. The
-                result shows cuspal sub lords, significators and ruling planets, with a guide for
-                common questions.
-              </p>
             </div>
           </div>
         )}
@@ -605,10 +593,6 @@ function HoraryResults({ result, headingId }: { result: HoraryResult; headingId:
       <section className="rounded border border-[#e1c878] bg-white">
         <div className="border-b border-[#f0dfae] px-4 py-3">
           <h3 className="text-sm font-semibold text-[#681414]">Question guide</h3>
-          <p className="mt-1 text-xs leading-5 text-stone-600">
-            In KP, the sub lord of the relevant cusp decides the matter through the houses it
-            signifies.
-          </p>
         </div>
         <div className="p-4">
           <label className="field-label" htmlFor={`${headingId}-topic`}>
@@ -651,10 +635,9 @@ function HoraryResults({ result, headingId }: { result: HoraryResult; headingId:
               </dl>
               <p className="text-xs leading-5 text-stone-600">
                 {reading.inRulingPlanets
-                  ? `${reading.subLord} is also a ruling planet at the moment of the question, which KP practitioners read as confirmation.`
-                  : `${reading.subLord} is not among the ruling planets at the moment of the question.`}{" "}
-                This guide applies one common rule; a full judgement also weighs the star lord,
-                the dasha and the practitioner&apos;s school.
+                  ? `${reading.subLord} is a ruling planet (confirms).`
+                  : `${reading.subLord} is not a ruling planet.`}{" "}
+                Guide only.
               </p>
             </div>
           ) : null}
@@ -711,10 +694,11 @@ function HoraryResults({ result, headingId }: { result: HoraryResult; headingId:
               </li>
             ))}
           </ul>
-          <p className="text-xs leading-5 text-stone-600">
-            The day lord follows the Vedic day, which begins at local sunrise
-            {result.ruling_planets.day_start ? ` (${formatLocal(result.ruling_planets.day_start)})` : ""}.
-          </p>
+          {result.ruling_planets.day_start ? (
+            <p className="text-xs leading-5 text-stone-600">
+              Day began at sunrise, {formatLocal(result.ruling_planets.day_start)}.
+            </p>
+          ) : null}
         </div>
       </section>
 
