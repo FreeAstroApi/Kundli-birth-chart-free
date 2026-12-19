@@ -3,6 +3,7 @@ import KundliWorkspace, {
 } from "@/components/kundli-workspace";
 import DailyLocationTool from "@/components/growth/DailyLocationTool";
 import GocharCalculator from "@/components/growth/GocharCalculator";
+import KpHoraryCalculator from "@/components/growth/KpHoraryCalculator";
 import SeoToolPage from "@/components/seo/SeoToolPage";
 import { SEO_PAGE_CONTENT } from "@/lib/seo-content";
 import type { SeoRoute } from "@/lib/site";
@@ -115,6 +116,8 @@ export default function SeoRoutePage({ route }: { route: SeoRoute }) {
     <DailyLocationTool mode="muhurat" locale="hi" />
   ) : route === "/vedic-transit-calculator" ? (
     <GocharCalculator />
+  ) : route === "/kp-horary-calculator" ? (
+    <KpHoraryCalculator />
   ) : null;
 
   return (

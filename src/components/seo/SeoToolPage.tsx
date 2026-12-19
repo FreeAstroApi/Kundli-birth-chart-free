@@ -47,6 +47,7 @@ const FOCUSED_GUIDE_BY_ROUTE: Partial<Record<SeoRoute, string>> = {
   "/vedic-birth-chart-calculator": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
   "/kundli": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
   "/hi/janam-kundli": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
+  "/kp-horary-calculator": "/learn/lahiri-vs-raman-vs-kp-ayanamsha",
   "/navamsa-d9-calculator": "/learn/how-to-read-navamsa-d9",
   "/vimshottari-dasha-calculator": "/learn/current-mahadasha-antardasha",
   "/kundli-matching": "/learn/kundli-matching-score-18-of-36",
